@@ -1,0 +1,5 @@
+﻿  SP Project.cpp
+D:\software journy\Abu-Hadhoud\SP Project\SP Project\UserLaib.h(500,13): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
+  (compiling source file 'SP%20Project.cpp')
+  
+  SP Project.vcxproj -> D:\software journy\Abu-Hadhoud\SP Project\x64\Debug\SP Project.exe

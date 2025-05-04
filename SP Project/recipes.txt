@@ -1,0 +1,50 @@
+1
+rice
+45
+easy
+rice
+water
+salt
+oil
+peper
+put all of ingredients with them
+2
+pasta
+10
+easy
+pasta
+oil
+salt
+peper
+water
+put the salt and peper in the poiled water, then put pasta
+3
+meat
+90
+hard
+meat
+salt
+peper
+onion
+water
+put the onion, salt and peper in the poiled water, then put the meat
+4
+potato
+15
+easy
+potato
+oil
+salt
+butter
+peper
+put the potato in the poiled water then, make it slicies then put the salt, peper, oil and butter with it
+5
+checkien
+90
+medium
+checkien
+salt
+peper
+water
+onion
+put the spicies and onion in the poiled water then, put the checkein
