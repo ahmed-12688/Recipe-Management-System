@@ -38,8 +38,25 @@ namespace AdminLaib
 				cout << "Enter recipe Name: ";
 				getline(cin, recipes[i].Name);
 
-				cout << "Enter recipe ID: ";
-				cin >> recipes[i].ID;
+				int newID;
+				bool idExists;
+
+				do {
+					idExists = false;
+
+					cout << "Enter recipe ID: ";
+					cin >> newID;
+
+					for (int j = 0; j < 100; j++) {
+						if (!recipes[j].Name.empty() && recipes[j].ID == newID) {
+							cout << "This ID already exists. Please enter a different ID.\n";
+							idExists = true;
+							break;
+						}
+					}
+				} while (idExists);
+
+				recipes[i].ID = newID;
 
 				cout << "Enter recipe Cooking Time: ";
 				cin >> recipes[i].CookingTime;
