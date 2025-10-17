@@ -30,7 +30,7 @@ namespace UserLaib
 
 
 	void LoadFromFileToArrayUser(string FileName, Global::User users[]) {
-		ifstream inFile("users.txt");
+		ifstream inFile(FileName);
 		if (!inFile) {
 			cout << "Note: users.txt not found. Starting with empty users.\n";
 			return;
@@ -62,6 +62,30 @@ namespace UserLaib
 	}
 
 
+	void SaveArrayToFileUser(string FileName, Global::User users[]) {
+		fstream MyFile(FileName, ios::out);
+		if (MyFile.is_open()) {
+			for (int i = 0; i < 100; ++i) {
+				if (users[i].username.empty())
+					break;
+				MyFile << users[i].type << endl;
+				MyFile << users[i].username << endl;
+				MyFile << users[i].password << endl;
+				int favCount = 0;
+				while (favCount < 100 && users[i].favoriteRecipes[favCount] != 0) {
+					favCount++;
+				}
+
+				MyFile << favCount << endl;
+				for (int j = 0; j < favCount; ++j) {
+					MyFile << users[i].favoriteRecipes[j] << endl;
+				}
+			}
+			MyFile.close();
+		}
+	}
+
+
 	void SaveArrayToFile(const string& filename, Global::recipe recipes[]) {
     ofstream file(filename);
     if (file.is_open()) {
@@ -82,30 +106,6 @@ namespace UserLaib
         cout << "Error opening file for saving.\n";
     }
 }
-
-
-	void SaveArrayToFileUser(string FileName, Global::User users[]) {
-		fstream MyFile(FileName, ios::out);
-		if (MyFile.is_open()) {
-			for (int i = 0; i < 100; ++i) {
-				if (users[i].username.empty())
-					return;
-				MyFile << users[i].type << endl;
-				MyFile << users[i].username << endl;
-				MyFile << users[i].password << endl;
-				int favCount = 0;
-				while (favCount < 100 && users[i].favoriteRecipes[favCount] != 0) {
-					favCount++;
-				}
-
-				MyFile << favCount << endl;
-				for (int j = 0; j < favCount; ++j) {
-					MyFile << users[i].favoriteRecipes[j] << endl;
-				}
-			}
-			MyFile.close();
-		}
-	}
 
 
 	void LoadFromFileToArray(string FileName, Global::recipe recipes[]) {
@@ -141,11 +141,11 @@ namespace UserLaib
 
 		for (int i = 0; i < 100; i++) {
 			if (recipes[i].Name.empty()) {
-				cout << "recipe NOT found -:(\n";
+				cout << "\nrecipe NOT found -:(\n";
 				return;
 			}
 			if (name == recipes[i].Name) {
-				cout << "Recipe Information" << endl;
+				cout << "\nRecipe Information" << endl;
 				cout << "Name :" << " " << recipes[i].Name << endl;
 				cout << "ID :" << " " << recipes[i].ID << endl;
 				cout << "Cooking Time :" << " " << recipes[i].CookingTime << endl;
@@ -177,11 +177,11 @@ namespace UserLaib
 
 		for (int i = 0; i < 100; i++) {
 			if (recipes[i].Name.empty()) {
-				cout << "recipe NOT found -:(\n";
+				cout << "\nrecipe NOT found -:(\n";
 				return;
 			}
 			if (ID == recipes[i].ID) {
-				cout << "Recipe Information" << endl;
+				cout << "\nRecipe Information" << endl;
 				cout << "Name :" << " " << recipes[i].Name << endl;
 				cout << "ID :" << " " << recipes[i].ID << endl;
 				cout << "Cooking Time :" << " " << recipes[i].CookingTime << endl;
@@ -225,7 +225,7 @@ namespace UserLaib
 				}
 			}
 			if (counter == 2) {
-				cout << "Recipe Information" << endl;
+				cout << "\nRecipe Information" << endl;
 				cout << "Name :" << " " << recipes[i].Name << endl;
 				cout << "ID :" << " " << recipes[i].ID << endl;
 				cout << "Cooking Time :" << " " << recipes[i].CookingTime << endl;
@@ -258,11 +258,10 @@ namespace UserLaib
 			for (int x = 0; x < 5; x++) {
 				if (ingredients == recipes[i].Ingredients[x]) {
 					found = true;
-					break;
 				}
 			}
 			if (!found) {
-				cout << "Recipe Information" << endl;
+				cout << "\nRecipe Information" << endl;
 				cout << "Name :" << " " << recipes[i].Name << endl;
 				cout << "ID :" << " " << recipes[i].ID << endl;
 				cout << "Cooking Time :" << " " << recipes[i].CookingTime << endl;
@@ -276,7 +275,6 @@ namespace UserLaib
 				cout << endl;
 				cout << "Instructions" << endl;
 				cout << recipes[i].Instructions << endl;
-				break;
 			}
 		}
 	}
@@ -292,7 +290,7 @@ namespace UserLaib
 			if (recipes[i].Name.empty())
 				return;
 			if (DifficultyLevel == recipes[i].DifficultyLevel) {
-				cout << "Recipe Information" << endl;
+				cout << "\nRecipe Information" << endl;
 				cout << "Name :" << " " << recipes[i].Name << endl;
 				cout << "ID :" << " " << recipes[i].ID << endl;
 				cout << "Cooking Time :" << " " << recipes[i].CookingTime << endl;
@@ -609,8 +607,8 @@ namespace UserLaib
 		cout << "\t\t\t\t\t\t  [3] Search Recipe By available ingredients\n";
 		cout << "\t\t\t\t\t\t  [4] Search Recipe By unavailable ingredients\n";
 		cout << "\t\t\t\t\t\t  [5] Search Recipe By difficulty level\n";
-		cout << "\t\t\t\t\t\t  [6] Add Recibe to favorite\n";
-		cout << "\t\t\t\t\t\t  [7] Delete Recibe from favorite\n";
+		cout << "\t\t\t\t\t\t  [6] Add Recipe to favorite\n";
+		cout << "\t\t\t\t\t\t  [7] Delete Recipe from favorite\n";
 		cout << "\t\t\t\t\t\t  [8] Display a random recipe\n";
 		cout << "\t\t\t\t\t\t  [9] Display all favourite recipes for an user\n";
 		cout << "\t\t\t\t\t\t  [10] Logout\n";

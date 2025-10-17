@@ -155,8 +155,10 @@ namespace AdminLaib
 			}
 		}
 
-		if (found)
+		if (found) {
 			UserLaib::SaveArrayToFile("recipes.txt", recipes);
+			cout << "\nrecipe deleted successfully :-)\n";
+		}
 		else
 			cout << "Recipe not found.\n";
 	}

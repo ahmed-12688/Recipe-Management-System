@@ -173,11 +173,13 @@ namespace LoginLaib
 		{
 		case 1:
 			system("cls");
+			//cout << "Login will be here....!\n\n";
 			Login(LoginUser());
 			BackToLoginMenu();
 			break;
 		case 2:
 			system("cls");
+			//cout << "Register will be here....!\n\n";
 			RegisterUser();
 			BackToLoginMenu();
 			break;

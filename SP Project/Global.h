@@ -13,7 +13,7 @@ namespace Global
 	struct recipe {
 		short ID;
 		string Name;
-		string Ingredients[100];
+		string Ingredients[5];
 		string Instructions;
 		string CookingTime;
 		string DifficultyLevel;

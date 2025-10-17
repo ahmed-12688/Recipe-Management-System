@@ -48,3 +48,53 @@ peper
 water
 onion
 put the spicies and onion in the poiled water then, put the checkein
+6
+fish
+90
+medium
+fish
+water
+salt
+cammoun
+limon
+wash the fish well. then, put the salt , cammoun and limom with it then, put it in the oil
+7
+kouchari
+60
+hard
+pasta
+rice
+tomato
+onion
+salt
+add pasta in the boiled water then add rice ,hot tomato sauce then add spicies
+8
+cake
+35
+medium
+floor
+eggs
+sauger
+milk
+vanilla
+put all ingredients in mixer,then put it in the oven
+9
+bashamell
+40
+hard
+pasta
+meat
+milk
+eggs
+salt
+cook the pasta , then prepare the meet then make bashamell sauce, finally put it in the oven
+10
+Pizza
+60
+miduam
+salt
+water
+oil
+floor
+tomato
+put on the forn
